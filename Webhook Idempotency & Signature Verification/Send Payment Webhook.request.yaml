@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/webhooks/payments?event_id=evt_test_1001"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  event_id: evt_test_1001
+body:
+  type: text
+  content: |-
+    {
+      "event_id": "evt_test_1001",
+      "type": "payment.succeeded",
+      "data": {
+        "amount": 2500,
+        "currency": "USD"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const ts = Math.floor(Date.now() / 1000).toString();
+      const secret = pm.environment.get("webhookSecret") || "whsec_local_synthetic_test_key_123";
+      const badSig = String(pm.environment.get("simulateInvalidSig")).toLowerCase() === "true";
+
+
+
+
+      pm.request.headers.upsert({ key: "Content-Type", value: "application/json" });
+      pm.request.headers.upsert({ key: "x-webhook-timestamp", value: Math.floor(Date.now() / 1000).toString() });
+      pm.request.headers.upsert({ key: "x-signature-256", value: "sha256=local:whsec_local_synthetic_test_key_123" });
+    language: text/javascript
+examples: .resources/Send Payment Webhook.resources/examples
+order: 1000

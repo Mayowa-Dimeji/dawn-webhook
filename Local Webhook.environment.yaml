@@ -1,0 +1,8 @@
+name: Local Webhook
+values:
+  - key: baseUrl
+    value: 'http://localhost:3000'
+  - key: webhookSecret
+    value: ''
+  - key: simulateInvalidSig
+    value: ''

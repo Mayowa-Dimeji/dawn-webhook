@@ -1,0 +1,35 @@
+$kind: http-example
+name: Send Payment Webhook
+request:
+  url: "{{baseUrl}}/webhooks/payments?event_id=evt_test_1001"
+  method: POST
+  headers:
+    Content-Type: application/json
+  queryParams:
+    event_id: evt_test_1001
+  body:
+    type: text
+    content: |-
+      {
+        "event_id": "evt_test_1001",
+        "type": "payment.succeeded",
+        "data": {
+          "amount": 2500,
+          "currency": "USD"
+        }
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "89"
+    ETag: W/"59-wKu+q+hWEIDhQosow6bXUn4Zz74"
+    Date: Sun, 29 Nov 2026 16:01:34 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: text
+    content: '{"error":"Unauthorized webhook request","reason":"Missing signature or timestamp header"}'
+order: 3000

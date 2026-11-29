@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: 063927ac-2013-4914-82e7-7665a5afa8fa
+
+localResources:
+  collections:
+    - ../Webhook Idempotency & Signature Verification
+  environments:
+    - ../Local Webhook.environment.yaml
