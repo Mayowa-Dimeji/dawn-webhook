@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "Webhook Idempotency & Signature Verification",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Send Payment Webhook",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_test_1001\",\n  \"type\": \"payment.succeeded\",\n  \"data\": {\n    \"amount\": 2500,\n    \"currency\": \"USD\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/webhooks/payments",
+          "host": ["{{baseUrl}}"],
+          "path": ["webhooks", "payments"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
